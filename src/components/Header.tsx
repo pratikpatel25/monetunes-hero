@@ -75,6 +75,38 @@ function NavDropdown({ item }: { item: NavItem }) {
   )
 }
 
+/** Mobile accordion for a nav item that has children (e.g. "Use Cases"). */
+function MobileGroup({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
+  const [open, setOpen] = useState(false)
+  const panelId = `mobile-group-${item.label.replace(/\s+/g, '-').toLowerCase()}`
+
+  return (
+    <div>
+      <button
+        type="button"
+        className="flex w-full items-center justify-between py-3.5 text-left text-sm text-fg-muted hover:text-fg"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {item.label}
+        <Chevron open={open} />
+      </button>
+      {open && (
+        <ul id={panelId} className="mb-2 ml-3 border-l border-line">
+          {item.children?.map((child) => (
+            <li key={child.label}>
+              <a href={child.href} className="block py-3 pl-4 text-sm text-fg-muted hover:text-fg" onClick={onNavigate}>
+                {child.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -149,9 +181,13 @@ export function Header() {
           </Button>
         </div>
 
+        <div className="flex items-center gap-2 xl:hidden">
+        <Button href={signUp.href} variant="outline" size="sm">
+          {signUp.label}
+        </Button>
         <button
           type="button"
-          className="relative grid size-10 place-items-center rounded-sm text-fg xl:hidden"
+          className="relative grid size-10 place-items-center rounded-sm text-fg"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -165,6 +201,7 @@ export function Header() {
             className={`absolute h-0.5 w-5 bg-current transition-transform duration-300 ${menuOpen ? '-rotate-45' : 'translate-y-1.5'}`}
           />
         </button>
+        </div>
       </div>
 
       <AnimatePresence initial={false}>
@@ -172,27 +209,40 @@ export function Header() {
           <m.nav
             id="mobile-menu"
             aria-label="Mobile"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: easeOutExpo }}
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-line md:max-h-[calc(100dvh-5rem)] xl:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: easeOutExpo }}
+            // Full-screen panel under the header: solid background so the page never shows through.
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-canvas md:h-[calc(100dvh-5rem)] xl:hidden"
           >
-            <div className="mx-auto max-w-7xl px-6 pb-6 pt-2">
-              <ul className="divide-y divide-line">
-                {main.flatMap((item) => item.children ?? [item]).map((item) => (
+            <div className="mx-auto max-w-7xl px-6 pb-6 pt-3">
+              <ul>
+                {main.map((item) => (
                   <li key={item.label}>
-                    <a href={item.href} className="block py-3 text-base text-fg-muted hover:text-fg" onClick={() => setMenuOpen(false)}>
-                      {item.label}
-                    </a>
+                    {item.children ? (
+                      <MobileGroup item={item} onNavigate={() => setMenuOpen(false)} />
+                    ) : (
+                      <a
+                        href={item.href}
+                        className="block py-3.5 text-sm text-fg-muted hover:text-fg"
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        {item.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <Button href={calculator.href} variant="brandOutline" size="lg">
-                  {calculator.label}
-                </Button>
-                <Button href={demo.href} size="lg">
+              <a
+                href={calculator.href}
+                className="mt-2 block rounded-sm border border-brand/40 bg-brand/5 px-4 py-3.5 text-sm font-semibold text-brand hover:border-brand/70 hover:bg-brand/10"
+                onClick={() => setMenuOpen(false)}
+              >
+                {calculator.label}
+              </a>
+              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-5">
+                <Button href={demo.href} size="lg" className="col-span-2">
                   {demo.label}
                 </Button>
                 <Button href={signIn.href} variant="outline" size="lg">
