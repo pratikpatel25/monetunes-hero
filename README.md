@@ -25,7 +25,7 @@ npm run lint
 | Hero | `src/components/Hero.tsx` | Headline, subheadline, CTAs, staggered entrance |
 | Royalty search | `src/components/HeroSearch.tsx` | Validates names and Spotify artist links, loading state, `aria-live` messages |
 | Society hub | `src/components/SocietyHub.tsx` | Inline SVG diagram with signals flowing between societies |
-| Society strip | `src/components/SocietyMarquee.tsx` | Seamless marquee, pauses on hover |
+| Society strip | `src/components/SocietyMarquee.tsx` | Seamless logo marquee (same 12 logos as monetunes.com, stored in `public/logos`), pauses on hover |
 | Copy | `src/content/hero.ts` | All text in one typed object, shaped like a Contentful entry |
 | Tokens | `src/index.css` | Colors taken from the live site's CSS variables, mapped to Tailwind v4 `@theme` |
 
@@ -55,14 +55,14 @@ npm run lint
 
 | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- |
-| 94 | 100 | 100 | 58 * |
+| 99 | 100 | 100 | 100 |
 
-LCP 1.8 s · CLS 0
+LCP 0.8 s · CLS 0
 
-\* The SEO score is low on purpose. This demo has `<meta name="robots" content="noindex">` and a canonical pointing to monetunes.com, so a copy of their hero never gets indexed or competes with the real site.
+The page is indexable. Its canonical link points to https://www.monetunes.com/ so search engines treat the production site as the main page.
 
 ## What I'd do next in production
 
-- Replace the placeholder mark with the official logo SVG and the society names with their logos from Contentful.
+- Replace the placeholder mark with the official logo SVG and load the society logos from Contentful instead of `public/logos`.
 - Connect the search to the real royalty-estimate endpoint and track `hero_search_submitted` in Mixpanel, firing only after consent.
 - Pre-render each route with its own title, description, canonical and `og:image` (see the SEO note in the proposal).
