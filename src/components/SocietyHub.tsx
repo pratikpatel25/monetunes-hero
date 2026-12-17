@@ -1,7 +1,6 @@
 import { m } from 'framer-motion'
 import { useId } from 'react'
 import { easeOutExpo } from '../lib/motion'
-import { NOTE_PATHS } from '../lib/brand'
 
 /**
  * Animated diagram: royalties flow from societies on the left into Monetunes,
@@ -142,11 +141,14 @@ export function SocietyHub({ variant, left, right, overflowLabel, className = ''
           className="hub-core"
         />
         <rect x={cx - half} y={cy - half} width={g.tile} height={g.tile} rx={g.tile * 0.1} fill="var(--color-brand)" />
-        <svg x={cx - half * 0.62} y={cy - half * 0.62} width={g.tile * 0.62} height={g.tile * 0.62} viewBox="0 0 32 32" fill="white">
-          {NOTE_PATHS.map((d) => (
-            <path key={d} d={d} />
-          ))}
-        </svg>
+        <image
+          href="/images/monetunes-mark.webp"
+          x={cx - g.tile * 0.23}
+          y={cy - g.tile * 0.23}
+          width={g.tile * 0.46}
+          height={g.tile * 0.46}
+          style={{ filter: 'brightness(0) invert(1)' }}
+        />
       </m.g>
 
       {/* Society nodes */}
