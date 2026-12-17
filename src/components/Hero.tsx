@@ -10,22 +10,7 @@ export function Hero({ content }: { content: HeroContent }) {
   const { headline, subheadline, search, secondary, hub, societies } = content
 
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      {/* Background: soft brand glow behind the diagram + faint grid, both fade out at the edges */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute right-[-10%] top-[8%] h-[520px] w-[620px] rounded-full bg-brand/10 blur-[120px] lg:right-[2%]" />
-        <div
-          className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)',
-            backgroundSize: '64px 64px',
-            maskImage: 'radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent)',
-            WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent)',
-          }}
-        />
-      </div>
-
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-canvas">
       <m.div
         variants={stagger()}
         initial="hidden"
