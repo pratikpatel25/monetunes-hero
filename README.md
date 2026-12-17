@@ -62,9 +62,3 @@ First Contentful Paint 1.5 s · Largest Contentful Paint 1.6 s
 Measured on the live Vercel deployment in Chrome DevTools Lighthouse (mobile, incognito), after the logo optimization.
 
 \* The SEO score is low on purpose. This demo is set to `noindex, nofollow` and its canonical link points to https://www.monetunes.com/, so a copy of their hero never gets indexed or competes with the real site. The SEO deduction comes from the "Page is blocked from indexing" check, which is the intended result.
-
-## What I'd do next in production
-
-- Replace the placeholder mark with the official logo SVG.
-- Connect the search to the real royalty-estimate endpoint and track `hero_search_submitted` in Mixpanel, firing only after consent.
-- Pre-render each route with its own title, description, canonical and `og:image` (see the SEO note in the proposal).
