@@ -44,7 +44,7 @@ function NavDropdown({ item }: { item: NavItem }) {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 rounded-sm text-sm text-fg-muted transition-colors hover:text-fg"
+        className="flex items-center gap-1 whitespace-nowrap rounded-sm text-sm text-fg-muted transition-colors hover:text-fg"
       >
         {item.label}
         <Chevron open={open} />
@@ -97,7 +97,7 @@ export function Header() {
     const prev = { html: html.style.overflow, body: document.body.style.overflow }
     html.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
-    const desktop = window.matchMedia('(min-width: 1024px)')
+    const desktop = window.matchMedia('(min-width: 1280px)')
     const onResize = (e: MediaQueryListEvent) => e.matches && setMenuOpen(false)
     desktop.addEventListener('change', onResize)
 
@@ -120,12 +120,12 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:h-20">
         <div className="flex items-center gap-8">
           <Logo />
-          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-6 xl:flex">
             {main.map((item) =>
               item.children ? (
                 <NavDropdown key={item.label} item={item} />
               ) : (
-                <a key={item.label} href={item.href} className="rounded-sm text-sm text-fg-muted transition-colors hover:text-fg">
+                <a key={item.label} href={item.href} className="whitespace-nowrap rounded-sm text-sm text-fg-muted transition-colors hover:text-fg">
                   {item.label}
                 </a>
               ),
@@ -136,7 +136,7 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <Button href={demo.href} size="sm">
             {demo.label}
           </Button>
@@ -151,7 +151,7 @@ export function Header() {
 
         <button
           type="button"
-          className="relative grid size-10 place-items-center rounded-sm text-fg lg:hidden"
+          className="relative grid size-10 place-items-center rounded-sm text-fg xl:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -176,7 +176,7 @@ export function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: easeOutExpo }}
-            className="overflow-hidden border-t border-line lg:hidden"
+            className="overflow-hidden border-t border-line xl:hidden"
           >
             <div className="mx-auto max-w-7xl px-6 pb-6 pt-2">
               <ul className="divide-y divide-line">
