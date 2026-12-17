@@ -176,7 +176,7 @@ export function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: easeOutExpo }}
-            className="overflow-hidden border-t border-line xl:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-line md:max-h-[calc(100dvh-5rem)] xl:hidden"
           >
             <div className="mx-auto max-w-7xl px-6 pb-6 pt-2">
               <ul className="divide-y divide-line">
