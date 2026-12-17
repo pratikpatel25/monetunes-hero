@@ -2,7 +2,7 @@
 
 A rebuild of the [monetunes.com](https://www.monetunes.com) homepage hero in **React 18 + TypeScript + Vite + Tailwind CSS + Framer Motion**, the same stack as the production site.
 
-**Live demo:** `<your Vercel URL>`
+**Live demo:** https://monetunes-hero-beryl.vercel.app/
 **Walkthrough:** `<your Loom URL>`
 
 ## Run it locally
@@ -55,13 +55,13 @@ npm run lint
 
 | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- |
-| 99 | 100 | 100 | 100 |
+| 99 | 100 | 100 | 69 * |
 
-LCP 0.8 s · CLS 0
+First Contentful Paint 1.5 s · Largest Contentful Paint 1.6 s
 
-This demo is set to `noindex, nofollow` and its canonical link points to https://www.monetunes.com/, so it never competes with the real site in search results. Lighthouse SEO will therefore score below 100 (the "blocked from indexing" check is expected to fail).
+Measured on the live Vercel deployment in Chrome DevTools Lighthouse (mobile, incognito), after the logo optimization.
 
-> **Note:** these scores were measured before the logo optimization and the `noindex` change. They need to be re-run.
+\* The SEO score is low on purpose. This demo is set to `noindex, nofollow` and its canonical link points to https://www.monetunes.com/, so a copy of their hero never gets indexed or competes with the real site. The SEO deduction comes from the "Page is blocked from indexing" check, which is the intended result.
 
 ## What I'd do next in production
 
