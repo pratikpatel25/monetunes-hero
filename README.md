@@ -55,9 +55,9 @@ npm run lint
 
 | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- |
-| 99 | 100 | 100 | 69 * |
+| 100 | 100 | 100 | 69 * |
 
-First Contentful Paint 1.5 s · Largest Contentful Paint 1.6 s
+First Contentful Paint 1.4 s · Largest Contentful Paint 1.5 s · Total Blocking Time 60 ms · Cumulative Layout Shift 0
 
 Measured on the live Vercel deployment in Chrome DevTools Lighthouse (mobile, incognito), after the logo optimization.
 
