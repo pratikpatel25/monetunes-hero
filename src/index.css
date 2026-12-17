@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/* Self-hosted Inter (Latin subset, variable weight): one 48 KB file, preloaded in index.html. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-var.woff2') format('woff2-variations');
+}
+
+/*
+ * Design tokens copied from the live monetunes.com theme
+ * (--bg-canvas, --fg-primary, --accent-brand ...), mapped to Tailwind v4 colors
+ * so classes read like the production codebase: bg-canvas, text-fg, bg-brand.
+ */
+@theme {
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-canvas: hsl(0 0% 4%);
+  --color-surface-1: hsl(0 0% 8%);
+  --color-surface-2: hsl(0 0% 10%);
+  --color-surface-3: hsl(0 0% 13%);
+  --color-line: hsl(0 0% 18%);
+  --color-fg: hsl(0 0% 98%);
+  --color-fg-muted: hsl(0 0% 72%);
+  --color-fg-subtle: hsl(0 0% 50%);
+  --color-brand: hsl(351 78% 47%);
+  --color-brand-press: hsl(351 78% 38%);
+  /* Lighter brand red for small text on the dark canvas (passes WCAG AA 4.5:1). */
+  --color-brand-text: hsl(351 90% 68%);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-brand) 60%, transparent);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Society hub: signals travelling through the network ---------- */
+/* Paths use pathLength="1", so dash values are fractions of each line. */
+.hub-pulse {
+  fill: none;
+  stroke-dasharray: 0.26 1.3;
+  stroke-dashoffset: 0.26;
+  stroke-linecap: round;
+  animation-duration: 3.6s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+}
+.hub-pulse--in {
+  animation-name: hub-in;
+}
+.hub-pulse--out {
+  animation-name: hub-out;
+}
+.hub-land {
+  animation: hub-land 3.6s infinite;
+}
+.hub-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hub-core 1.2s ease-in-out infinite;
+}
+
+@keyframes hub-in {
+  0% {
+    stroke-dashoffset: 0.26;
+  }
+  40%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes hub-out {
+  0%,
+  46% {
+    stroke-dashoffset: 0.26;
+  }
+  84%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes hub-land {
+  0%,
+  78% {
+    stroke: var(--color-line);
+  }
+  84% {
+    stroke: var(--color-brand);
+  }
+  100% {
+    stroke: var(--color-line);
+  }
+}
+@keyframes hub-core {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* People who ask for less motion get a calm, static hero. */
+@media (prefers-reduced-motion: reduce) {
+  .hub-pulse {
+    animation: none;
+    opacity: 0;
+  }
+  .hub-land,
+  .hub-core,
+  .animate-marquee {
+    animation: none;
+  }
+}
