@@ -25,7 +25,7 @@ npm run lint
 | Hero | `src/components/Hero.tsx` | Headline, subheadline, CTAs, staggered entrance |
 | Royalty search | `src/components/HeroSearch.tsx` | Validates names and Spotify artist links, loading state, `aria-live` messages |
 | Society hub | `src/components/SocietyHub.tsx` | Inline SVG diagram with signals flowing between societies |
-| Society strip | `src/components/SocietyMarquee.tsx` | Seamless logo marquee (same 12 logos as monetunes.com, stored in `public/logos`), pauses on hover |
+| Society strip | `src/components/SocietyMarquee.tsx` | Seamless logo marquee using optimized WebP images (12 logos, 160px tall, `public/logos`), pauses on hover. Logos went from about 566 KB (PNG) to about 56 KB (WebP). Regenerate with `npm run optimize:logos` |
 | Copy | `src/content/hero.ts` | All text in one typed object, shaped like a Contentful entry |
 | Tokens | `src/index.css` | Colors taken from the live site's CSS variables, mapped to Tailwind v4 `@theme` |
 
@@ -59,10 +59,12 @@ npm run lint
 
 LCP 0.8 s · CLS 0
 
-The page is indexable. Its canonical link points to https://www.monetunes.com/ so search engines treat the production site as the main page.
+This demo is set to `noindex, nofollow` and its canonical link points to https://www.monetunes.com/, so it never competes with the real site in search results. Lighthouse SEO will therefore score below 100 (the "blocked from indexing" check is expected to fail).
+
+> **Note:** these scores were measured before the logo optimization and the `noindex` change. They need to be re-run.
 
 ## What I'd do next in production
 
-- Replace the placeholder mark with the official logo SVG and load the society logos from Contentful instead of `public/logos`.
+- Replace the placeholder mark with the official logo SVG.
 - Connect the search to the real royalty-estimate endpoint and track `hero_search_submitted` in Mixpanel, firing only after consent.
 - Pre-render each route with its own title, description, canonical and `og:image` (see the SEO note in the proposal).

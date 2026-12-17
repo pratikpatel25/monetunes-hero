@@ -26,12 +26,12 @@ export function SocietyMarquee({ content }: { content: HeroContent['societies'] 
             <li
               key={`${logo.name}-${i}`}
               aria-hidden={i >= content.logos.length}
-              className="flex h-14 w-[148px] shrink-0 items-center justify-center md:h-20 md:w-[178px]"
+              className="flex h-14 w-[112px] shrink-0 items-center justify-center md:h-20 md:w-[178px]"
             >
               <img
                 src={logo.src}
                 alt={i < content.logos.length ? `${logo.name} logo` : ''}
-                loading="lazy"
+                decoding="async"
                 className="max-h-full max-w-full object-contain opacity-70 transition-opacity hover:opacity-100 [filter:brightness(0)_invert(1)]"
               />
             </li>
